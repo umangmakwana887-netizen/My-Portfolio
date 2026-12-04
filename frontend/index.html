@@ -1,33 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Umang | Portfolio</title>
-
+    <title>Umang Makwana | Portfolio</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- PRELOADER -->
+    <!-- START SCREEN -->
     <div class="preloader" id="preloader">
-        <img src="logo.png" alt="Umang Logo">
-        <p>Welcome To My Portfolio.</p>
+        <img src="logo.svg" alt="Umang logo">
+        <div class="counter" id="counter">0</div>
+        <p>Loading portfolio</p>
     </div>
 
+    <div id="scroll-progress"></div>
 
-    <!-- HEADER / NAVBAR -->
-    <header>
+    <header class="site-header">
         <nav class="navbar">
+            <a href="#home" class="logo"><img src="logo.svg" alt="Umang logo"></a>
 
-            <div class="logo">
-                <img src="logo.png" alt="Umang Logo">
-            </div>
-
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -36,311 +31,155 @@
             </ul>
 
             <a href="#contact" class="nav-btn">Let's Talk</a>
-
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
         </nav>
     </header>
 
-
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero" id="home">
-
         <div class="hero-content">
-
-            <p class="greeting">HELLO, I'M</p>
-
+            <p class="greeting">Hello, I'm</p>
             <h1>Umang <span>Makwana</span></h1>
-
-            <h2>Software Development Student</h2>
-
+            <h2 class="role" id="role">Software Development Student</h2>
             <p class="description">
-                I'm a software development student who enjoys
-                creating websites and learning new technologies.
+                I'm a software development student who enjoys creating websites and learning new technologies.
                 I like exploring new ideas and building projects.
             </p>
-
             <div class="hero-buttons">
                 <a href="#projects" class="btn-primary">View My Work</a>
                 <a href="#contact" class="btn-secondary">Contact Me</a>
             </div>
-
             <div class="social-links">
                 <a href="https://github.com/umangmakwana887-netizen" target="_blank" rel="noopener noreferrer">GitHub</a>
-
                 <a href="https://www.linkedin.com/in/umangmakwana" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
-
         </div>
 
-        <div class="hero-avatar">
-            <div class="avatar-circle" id="avatar">
-                👨‍💻
+        <div class="hero-media">
+            <div class="photo-frame">
+                <!-- Put your photo in this folder and name it profile.jpeg -->
+                <img src="profile.jpeg" alt="Photo of Umang Makwana">
             </div>
         </div>
-
     </section>
 
-
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT -->
     <section class="about" id="about">
-
-        <div class="about-heading">
-            <p>GET TO KNOW ME</p>
-            <h2>About <span>Me</span></h2>
-        </div>
+        <div class="section-heading"><h2>About Me</h2></div>
 
         <div class="about-content">
-
-            <div class="about-text">
-
-                <h3>I'm Umang Makwana</h3>
-
-                <p>
-                    I'm currently studying Software Development at Gujarat University.
-                    I have an interest in web development and programming.
-                </p>
-
-                <p>
-                    I enjoy learning new technologies and building small projects
-                    to improve my coding skills.
-                </p>
-
-                <p>
-                    My goal is to become a skilled developer
-                    and create useful digital experiences.
-                </p>
-
+            <div class="about-text reveal">
+                <h3>Hi, I'm Umang Makwana</h3>
+                <p>I'm an I.M.Sc. IT student at Gujarat University, specializing in Software Development (Web &amp; Mobile). I enjoy turning ideas into working products, from full-stack websites to IoT projects.</p>
+                <p>I've built a grocery shopping platform with Django, this portfolio with Node.js and MongoDB, and I'm currently working on a smart parking system using ESP32. I learn best by building things and fixing what breaks.</p>
+                <p>My goal is to grow into a full-stack developer who builds simple, useful and well-designed digital experiences.</p>
             </div>
 
-            <div class="about-info">
-
-                <div class="info-box">
-                    <h3>Course</h3>
-                    <p>I.M.Sc. IT</p>
-                </div>
-
-                <div class="info-box">
-                    <h3>Specialization</h3>
-                    <p>Software Development (Web & Mobile)</p>
-                </div>
-
-                <div class="info-box">
-                    <h3>College</h3>
-                    <p>CPC Department, Gujarat University</p>
-                </div>
-
-                <div class="info-box">
-                    <h3>Semester</h3>
-                    <p>Semester 5</p>
-                </div>
-
+            <div class="education reveal">
+                <h3 class="edu-title">Education</h3>
+                <dl>
+                    <div><dt>Course</dt><dd>I.M.Sc. IT</dd></div>
+                    <div><dt>Specialization</dt><dd>Software Development (Web &amp; Mobile)</dd></div>
+                    <div><dt>College</dt><dd>CPC Department, Gujarat University</dd></div>
+                </dl>
             </div>
-
         </div>
-
     </section>
 
-
-    <!-- SKILLS SECTION -->
+    <!-- SKILLS -->
     <section class="skills" id="skills">
+        <div class="section-heading"><h2>My Skills</h2></div>
 
-        <div class="skills-heading">
-            <p>WHAT I WORK WITH</p>
-            <h2>My <span>Skills</span></h2>
+        <div class="skill-rows">
+            <div class="skill-row reveal">
+                <div class="skill-label"><h3>Frontend</h3><p>What visitors see and click</p></div>
+                <ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </div>
+            <div class="skill-row reveal">
+                <div class="skill-label"><h3>Backend</h3><p>Servers, APIs and logic</p></div>
+                <ul class="skill-list"><li>Python</li><li>Django</li><li>Node.js</li><li>Express.js</li></ul>
+            </div>
+            <div class="skill-row reveal">
+                <div class="skill-label"><h3>Database</h3><p>Where the data lives</p></div>
+                <ul class="skill-list"><li>MongoDB</li><li>SQL</li></ul>
+            </div>
+            <div class="skill-row reveal">
+                <div class="skill-label"><h3>Tools</h3><p>Building and deploying</p></div>
+                <ul class="skill-list"><li>Git-GitHub</li><li>VS Code</li><li>Vercel</li><li>Render</li></ul>
+            </div>
         </div>
-
-        <div class="skills-container">
-
-            <div class="skill-card">
-                <h3>HTML</h3>
-                <p>Web Structure</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>CSS</h3>
-                <p>Web Design</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>JavaScript</h3>
-                <p>Web Interactions</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Python</h3>
-                <p>Programming</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Django</h3>
-                <p>Backend Development</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Node.js</h3>
-                <p>Server-side Development</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>Express.js</h3>
-                <p>Backend Framework</p>
-            </div>
-
-            <div class="skill-card">
-                <h3>MongoDB</h3>
-                <p>Database Management</p>
-            </div>
-
-        </div>
-
     </section>
 
-
-    <!-- PROJECTS SECTION -->
+    <!-- PROJECTS -->
     <section class="projects" id="projects">
-
-        <div class="projects-heading">
-            <p>MY RECENT WORK</p>
-            <h2>My <span>Projects</span></h2>
-        </div>
+        <div class="section-heading"><h2>My Projects</h2></div>
 
         <div class="projects-container">
-
-            <div class="project-card">
-
+            <article class="project-card reveal">
                 <h3>Personal Portfolio Website</h3>
+                <p>A full-stack portfolio with a working contact form. The frontend uses HTML, CSS and JavaScript, and a Node.js and Express API saves every message to MongoDB.</p>
+                <div class="tech"><span>HTML</span><span>CSS</span><span>JS</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span></div>
+                <div class="project-links">
+                    <!-- Replace each # with your real link -->
+                    <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                </div>
+            </article>
 
-                <p>
-                    I have created this website to share a little bit about myself,
-                    my skills and the projects I have worked on. I'm using
-                    HTML, CSS and JavaScript for the frontend, with Node.js,
-                    Express.js and MongoDB for the backend and contact form.
-                </p>
-
-                <span>HTML • CSS • JS • Node.js • Express.js • MongoDB</span>
-
-            </div>
-
-            <div class="project-card">
-
+            <article class="project-card reveal">
                 <h3>Grocery At Your Doorstep</h3>
+                <p>A grocery shopping website built with Python and Django. I worked on user registration, product management, orders and payment to make grocery shopping simpler.</p>
+                <div class="tech"><span>Python</span><span>Django</span><span>HTML</span><span>CSS</span><span>JS</span></div>
+                <div class="project-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                </div>
+            </article>
 
-                <p>
-                    This is a grocery shopping website. I have developed this using
-                    Python and Django. I have worked on different parts like
-                    user registration, product management, orders and payment.
-                    The main idea was to make grocery shopping more simpler through a website.
-                </p>
-
-                <span>Python • Django • HTML • CSS • JS</span>
-
-            </div>
-
-            <div class="project-card">
-
+            <article class="project-card reveal">
                 <h3>Smart Car Parking System</h3>
-
-                <p>
-                    I'm working on an IoT-based smart car parking project using
-                    ESP32 and IR sensors. The system detects available parking
-                    slots and controls entry and exit gates automatically using
-                    servo motors. Instead of using a separate display, I used
-                    a mobile phone to show the parking slot status through a web interface.
-                </p>
-
-                <span>ESP32 • IR Sensors • Servo Motors</span>
-
-            </div>
-
+                <p>An IoT parking project using ESP32 and IR sensors. It detects free slots, controls the entry and exit gates with servo motors, and shows slot status on a phone through a web interface.</p>
+                <div class="tech"><span>ESP32</span><span>IR Sensors</span><span>Servo Motors</span></div>
+                <div class="project-links">
+                    <a href="#" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </article>
         </div>
-
     </section>
 
-
-    <!-- CONTACT SECTION -->
+    <!-- CONTACT -->
     <section class="contact" id="contact">
-
-        <div class="contact-heading">
-            <p>GET IN TOUCH</p>
-            <h2>Contact <span>Me</span></h2>
-        </div>
+        <div class="section-heading"><h2>Contact Me</h2></div>
 
         <div class="contact-container">
-
-            <div class="contact-info">
-
+            <div class="contact-info reveal">
                 <h3>Let's Connect!</h3>
-
-                <p>
-                    Have a project idea or want to connect?
-                    Feel free to send me a message.
-                </p>
-
+                <p>Have a project idea or want to connect? Feel free to send me a message.</p>
+                <p class="contact-direct">Or email me directly: <a href="mailto:umangmakwana887@gmail.com">umangmakwana887@gmail.com</a></p>
             </div>
 
-            <form id="contact-form">
-
+            <form id="contact-form" class="reveal">
                 <input type="text" id="name" placeholder="Your Name" required>
-
                 <input type="email" id="email" placeholder="Your Email" required>
-
                 <textarea id="message" placeholder="Your Message" required></textarea>
-
                 <button type="submit">Send Message</button>
-
+                <p id="form-status" role="status" aria-live="polite"></p>
             </form>
-
         </div>
-
     </section>
-
 
     <!-- FOOTER -->
     <footer class="footer">
-
-        <div class="footer-logo">
-            <img src="logo.png" alt="Portfolio Logo">
-        </div>
-
+        <img src="logo.svg" alt="Umang logo" class="footer-logo">
         <p>Building My Skills, One Project At A Time.</p>
-
         <div class="footer-socials">
-
             <a href="https://github.com/umangmakwana887-netizen" target="_blank" rel="noopener noreferrer">GitHub</a>
-
             <a href="https://www.linkedin.com/in/umangmakwana" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-
             <a href="mailto:umangmakwana887@gmail.com">Email</a>
-
         </div>
-
-        <p class="copyright">
-            © 2026 Umang Makwana. All Rights Reserved.
-        </p>
-
+        <p class="copyright">© 2026 Umang Makwana. All Rights Reserved.</p>
     </footer>
 
-
-    <!-- WELCOME POPUP -->
-    <div class="welcome-popup" id="welcomePopup">
-
-        <div class="popup-content">
-
-            <span class="close-popup" id="closePopup">&times;</span>
-
-            <h2>Welcome to My Website! 👋</h2>
-
-            <p>Hey! Thanks for visiting my portfolio.</p>
-
-            <button id="welcomeBtn">Let's Explore</button>
-
-        </div>
-
-    </div>
-
-
-    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
-
 </body>
-
 </html>
