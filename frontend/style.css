@@ -76,6 +76,56 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .skills, .contact { background: rgba(245, 251, 230, .72); }
 .section-heading { margin-bottom: 46px; }
 .section-heading h2 { font-size: clamp(32px, 5vw, 46px); font-weight: 800; letter-spacing: -1px; display: inline-block; border-bottom: 8px solid var(--lime); padding-bottom: 4px; }
+/* VIEW IMAGE BUTTON */
+.project-links button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 20px;
+    border-radius: 99px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: .2s;
+}
+.project-links button:hover { background: var(--lime); }
+
+/* IMAGE POPUP */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(18, 32, 10, .85);
+    backdrop-filter: blur(4px);
+}
+.lightbox.open { display: flex; animation: pop .3s ease both; }
+.lightbox img {
+    max-width: min(92vw, 1000px);
+    max-height: 82vh;
+    border-radius: 16px;
+    border: 3px solid #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.lightbox-close:hover { background: #fff; }
 
 /* ABOUT */
 .about-content { display: flex; gap: 60px; align-items: flex-start; }

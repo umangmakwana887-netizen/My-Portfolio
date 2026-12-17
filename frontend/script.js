@@ -82,6 +82,34 @@ if (roleEl && !reduceMotion) {
 
 /* ===== PLACEHOLDER PROJECT LINKS ===== */
 document.querySelectorAll('.project-links a[href="#"]').forEach(l => l.addEventListener('click', e => e.preventDefault()));
+/* ===== IMAGE POPUP ===== */
+(function () {
+    const box = document.createElement('div');
+    box.className = 'lightbox';
+    box.innerHTML = '<button class="lightbox-close" aria-label="Close image">✕</button><img alt="">';
+    document.body.appendChild(box);
+
+    const bigImg = box.querySelector('img');
+    const closeBtn = box.querySelector('.lightbox-close');
+    let opener = null;
+
+    function openBox(btn) {
+        opener = btn;
+        bigImg.src = btn.dataset.img;
+        bigImg.alt = btn.dataset.alt || '';
+        box.classList.add('open');
+        closeBtn.focus();
+    }
+    function closeBox() {
+        box.classList.remove('open');
+        if (opener) opener.focus();
+    }
+
+    document.querySelectorAll('.img-btn').forEach(btn => btn.addEventListener('click', () => openBox(btn)));
+    closeBtn.addEventListener('click', closeBox);
+    box.addEventListener('click', (e) => { if (e.target === box) closeBox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) closeBox(); });
+})();
 
 /* ===== CONTACT FORM (same backend) ===== */
 const contactForm = document.getElementById('contact-form');
